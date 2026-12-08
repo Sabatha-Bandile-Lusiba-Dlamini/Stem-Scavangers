@@ -86,7 +86,7 @@ router.delete('/:id', requireAuth, async (req: AuthRequest, res: Response) => {
       `SELECT s.*, r.user_id FROM stems s
        JOIN recreations r ON s.recreation_id = r.id
        WHERE s.id = $1`,
-      [req.params.id]
+      [req.params.id] //req.params.id - req.params is used to retrieve a specific resource declared in the route path, in this case it's "/:id"
     );
 
     if (!result.rows[0]) {
